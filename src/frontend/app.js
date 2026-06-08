@@ -2,6 +2,12 @@ const resultsEl = document.getElementById("results");
 const searchForm = document.getElementById("search-form");
 const profileText = document.getElementById("profile-text");
 const metricsSummary = document.getElementById("metrics-summary");
+const pageViewsEl = document.getElementById("metric-pageViews");
+const searchesEl = document.getElementById("metric-searches");
+const draftsEl = document.getElementById("metric-drafts");
+const scoreRequestsEl = document.getElementById("metric-scoreRequests");
+const approvalsEl = document.getElementById("metric-approvals");
+const recentActionsEl = document.getElementById("recent-actions");
 
 function renderMessage(text) {
   resultsEl.innerHTML = `<div class="message">${text}</div>`;
@@ -71,10 +77,25 @@ async function loadMetrics() {
     if (!response.ok) return;
     const data = await response.json();
     metricsSummary.innerHTML = `
-      <span>Page views: ${data.pageViews}</span>
-      <span>Searches: ${data.searches}</span>
-      <span>Drafts created: ${data.drafts}</span>
+      <strong>${data.pageViews}</strong> visitors ·
+      <strong>${data.searches}</strong> searches ·
+      <strong>${data.draftsCreated}</strong> drafts ·
+      <strong>${data.scoreRequests}</strong> fit checks ·
+      <strong>${data.approvals}</strong> approvals
     `;
+
+    pageViewsEl.textContent = data.pageViews;
+    searchesEl.textContent = data.searches;
+    draftsEl.textContent = data.draftsCreated;
+    scoreRequestsEl.textContent = data.scoreRequests;
+    approvalsEl.textContent = data.approvals;
+
+    recentActionsEl.innerHTML = "";
+    (data.recentActions || []).forEach(action => {
+      const li = document.createElement("li");
+      li.textContent = `${new Date(action.timestamp).toLocaleString()} — ${action.event}`;
+      recentActionsEl.appendChild(li);
+    });
   } catch (error) {
     console.warn("Failed to load metrics", error);
   }

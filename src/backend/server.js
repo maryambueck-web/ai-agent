@@ -36,15 +36,21 @@ const metricsFile = path.join(__dirname, "../../metrics.json");
 const defaultMetrics = {
   pageViews: 0,
   searches: 0,
-  drafts: 0,
+  draftsCreated: 0,
   scoreRequests: 0,
-  approvals: 0
+  approvals: 0,
+  recentActions: []
 };
 
 function loadMetrics() {
   try {
     if (fs.existsSync(metricsFile)) {
-      return JSON.parse(fs.readFileSync(metricsFile, "utf-8"));
+      const persisted = JSON.parse(fs.readFileSync(metricsFile, "utf-8"));
+      if (persisted.drafts && persisted.draftsCreated === undefined) {
+        persisted.draftsCreated = persisted.drafts;
+        delete persisted.drafts;
+      }
+      return { ...defaultMetrics, ...persisted };
     }
   } catch (error) {
     console.warn("Failed to load metrics:", error.message);
@@ -60,8 +66,20 @@ function saveMetrics() {
   }
 }
 
-function incrementMetric(key) {
+function addMetricEvent(message) {
+  const action = {
+    timestamp: new Date().toISOString(),
+    event: message
+  };
+  metrics.recentActions = [action, ...(metrics.recentActions || [])].slice(0, 10);
+  saveMetrics();
+}
+
+function incrementMetric(key, message) {
   metrics[key] = (metrics[key] || 0) + 1;
+  if (message) {
+    addMetricEvent(message);
+  }
   saveMetrics();
 }
 
@@ -104,7 +122,7 @@ app.post("/api/upload-cv", upload.single("cv"), async (req, res) => {
 
 app.post("/api/search-jobs", (req, res) => {
   const { role, location, keywords } = req.body;
-  incrementMetric("searches");
+  incrementMetric("searches", `Search executed: role="${role || "any"}" location="${location || "all Germany"}" keywords="${(keywords || []).join(", ")}"`);
   try {
     const jobs = search_jobs({ role, location, keywords });
     res.json({ jobs });
@@ -115,6 +133,7 @@ app.post("/api/search-jobs", (req, res) => {
 
 app.post("/api/score-job-fit", (req, res) => {
   const { job_description, user_profile } = req.body;
+  incrementMetric("scoreRequests", "Job fit scoring requested");
   try {
     const result = score_job_fit({ job_description, user_profile });
     res.json(result);
@@ -125,7 +144,7 @@ app.post("/api/score-job-fit", (req, res) => {
 
 app.post("/api/create-application-draft", (req, res) => {
   const { job_description, cv_text, language } = req.body;
-  incrementMetric("drafts");
+  incrementMetric("draftsCreated", `Draft created for ${typeof job_description === "object" ? job_description.title : "job"}`);
   try {
     const draft = create_application_draft({ job_description, cv_text, language });
     res.json(draft);
@@ -148,6 +167,7 @@ app.post("/api/approve", (req, res) => {
   const { approvalId } = req.body;
   try {
     const approval = approve_application(approvalId);
+    incrementMetric("approvals", `Approval completed: ${approvalId}`);
     res.json({ message: "Application approved.", approval });
   } catch (error) {
     res.status(400).json({ error: error.message });
@@ -166,7 +186,7 @@ app.post("/api/submit-application", (req, res) => {
 
 app.use(express.static(frontendDir));
 app.get("/", (req, res) => {
-  incrementMetric("pageViews");
+  incrementMetric("pageViews", "Page viewed");
   res.sendFile(path.join(frontendDir, "index.html"));
 });
 
