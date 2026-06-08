@@ -8,39 +8,46 @@
 </head>
 <body>
   <div class="app-shell">
-    <header>
-      <h1>Job Finder Agent</h1>
-      <p>Search jobs, score fit, and generate application drafts from your browser.</p>
+    <header class="hero">
+      <div class="brand">
+        <div class="logo">JF</div>
+        <div>
+          <h1>Job Finder Agent</h1>
+          <p>Search jobs, score fit, and generate application drafts from your browser.</p>
+        </div>
+      </div>
     </header>
 
-    <section class="panel">
-      <h2>Search jobs</h2>
-      <form id="search-form">
-        <label>
-          Role
-          <input type="text" id="role" placeholder="Java developer" required />
-        </label>
-        <label>
-          Location
-          <input type="text" id="location" placeholder="Berlin" required />
-        </label>
-        <label>
-          Keywords
-          <input type="text" id="keywords" placeholder="Git, SQL" />
-        </label>
-        <button type="submit">Search</button>
-      </form>
-    </section>
+    <div class="grid-layout">
+      <section class="panel">
+        <h2>Search jobs</h2>
+        <form id="search-form" class="form-grid">
+          <label>
+            Role
+            <input type="text" id="role" placeholder="Java developer" required />
+          </label>
+          <label>
+            Location
+            <input type="text" id="location" placeholder="Berlin" required />
+          </label>
+          <label>
+            Keywords
+            <input type="text" id="keywords" placeholder="Git, SQL" />
+          </label>
+          <button type="submit">Search</button>
+        </form>
+      </section>
 
-    <section class="panel">
-      <h2>Your profile text</h2>
-      <textarea id="profile-text" rows="5" placeholder="Enter your CV summary or study background here.">Java student with experience in Java, Git, SQL, Gradle, and software development.</textarea>
-    </section>
+      <section class="panel">
+        <h2>Your profile text</h2>
+        <textarea id="profile-text" rows="5" placeholder="Enter your CV summary or study background here.">Java student with experience in Java, Git, SQL, Gradle, and software development.</textarea>
+      </section>
 
-    <section class="panel" id="results-panel">
-      <h2>Search results</h2>
-      <div id="results">No search performed yet.</div>
-    </section>
+      <section class="panel panel-full" id="results-panel">
+        <h2>Search results</h2>
+        <div id="results">No search performed yet.</div>
+      </section>
+    </div>
   </div>
 
   <script src="app.js"></script>
