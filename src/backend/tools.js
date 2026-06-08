@@ -5,7 +5,7 @@ const sampleJobs = [
     company: "TechCampus GmbH",
     location: "Berlin, Germany",
     description: "We are looking for a working student Java developer to support our backend team. Required skills: Java, Git, SQL, REST APIs, Collections. Nice to have: Spring Boot, Docker, cloud knowledge.",
-    url: "https://example.com/jobs/job-001"
+    url: "https://www.indeed.com/jobs?q=Java+Developer&l=Berlin%2C+Germany"
   },
   {
     id: "job-002",
@@ -13,7 +13,7 @@ const sampleJobs = [
     company: "Berlin Digital Labs",
     location: "Remote / Berlin",
     description: "Java-focused internship in a software development team. Required: Java, Gradle, Git, SQL. Bonus: Docker, Kubernetes, Spring Boot.",
-    url: "https://example.com/jobs/job-002"
+    url: "https://www.indeed.com/jobs?q=Java+Intern&l=Berlin%2C+Germany"
   },
   {
     id: "job-003",
@@ -21,7 +21,47 @@ const sampleJobs = [
     company: "Innovate Solutions AG",
     location: "Munich, Germany",
     description: "Support development with Java, Git, SQL, agile processes. Relevant for computer science students. Preferred: Spring, Docker, cloud services.",
-    url: "https://example.com/jobs/job-003"
+    url: "https://www.indeed.com/jobs?q=Software+Developer&l=Munich%2C+Germany"
+  },
+  {
+    id: "job-004",
+    title: "Data Analyst",
+    company: "Frankfurt Finance Labs",
+    location: "Frankfurt, Germany",
+    description: "Analyse data workflows and build reports for financial products using SQL and Python. Required: data analysis, Excel, SQL.",
+    url: "https://www.indeed.com/jobs?q=Data+Analyst&l=Frankfurt%2C+Germany"
+  },
+  {
+    id: "job-005",
+    title: "Product Manager Intern",
+    company: "Hamburg Product Studio",
+    location: "Hamburg, Germany",
+    description: "Support product planning and UX research for SaaS products. Required: communication, user research, agile experience.",
+    url: "https://www.indeed.com/jobs?q=Product+Manager+Intern&l=Hamburg%2C+Germany"
+  },
+  {
+    id: "job-006",
+    title: "Software Development Intern",
+    company: "Cologne Cloud Solutions",
+    location: "Cologne, Germany",
+    description: "Develop web applications with JavaScript, React, and cloud APIs. Required: JS, Git, teamwork.",
+    url: "https://www.indeed.com/jobs?q=Software+Development+Intern&l=Cologne%2C+Germany"
+  },
+  {
+    id: "job-007",
+    title: "UX Designer Student",
+    company: "Düsseldorf Digital",
+    location: "Düsseldorf, Germany",
+    description: "Design product experiences and prototypes with Figma and user testing. Preferred: UX research, visual design.",
+    url: "https://www.indeed.com/jobs?q=UX+Designer&l=D%C3%BCsseldorf%2C+Germany"
+  },
+  {
+    id: "job-008",
+    title: "IT Support Trainee",
+    company: "Stuttgart Tech Services",
+    location: "Stuttgart, Germany",
+    description: "Provide IT support for internal teams and maintain infrastructure. Required: Windows, networking, customer service.",
+    url: "https://www.indeed.com/jobs?q=IT+Support+Trainee&l=Stuttgart%2C+Germany"
   }
 ];
 
@@ -104,15 +144,19 @@ const functionDefinitions = [
 ];
 
 function search_jobs({ role, location, keywords = [] }) {
-  const normalizedRole = role.toLowerCase();
-  const normalizedLocation = location.toLowerCase();
+  const normalizedRole = String(role || "").toLowerCase();
+  const normalizedLocation = String(location || "").toLowerCase();
   const normalizedKeywords = keywords.map((k) => k.toLowerCase());
 
   const hits = sampleJobs.map((job) => {
+    const titleMatch = normalizedRole ? job.title.toLowerCase().includes(normalizedRole) : false;
+    const descriptionMatch = normalizedRole ? job.description.toLowerCase().includes(normalizedRole) : false;
+    const locationMatch = normalizedLocation ? job.location.toLowerCase().includes(normalizedLocation) : true;
+
     const score = [
-      job.title.toLowerCase().includes(normalizedRole),
-      job.description.toLowerCase().includes(normalizedRole),
-      job.location.toLowerCase().includes(normalizedLocation)
+      titleMatch,
+      descriptionMatch,
+      locationMatch
     ].filter(Boolean).length;
 
     const keywordScore = normalizedKeywords.reduce((sum, keyword) => {
@@ -128,7 +172,7 @@ function search_jobs({ role, location, keywords = [] }) {
   return hits
     .filter((job) => job.fitBase > 0)
     .sort((a, b) => b.fitBase - a.fitBase)
-    .slice(0, 10)
+    .slice(0, 20)
     .map(({ fitBase, ...job }) => job);
 }
 

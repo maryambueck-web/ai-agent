@@ -16,6 +16,7 @@
           <p>Search jobs, score fit, and generate application drafts from your browser.</p>
         </div>
       </div>
+      <div class="metrics" id="metrics-summary">Loading usage stats...</div>
     </header>
 
     <div class="grid-layout">
@@ -24,17 +25,66 @@
         <form id="search-form" class="form-grid">
           <label>
             Role
-            <input type="text" id="role" placeholder="Java developer" required />
+            <input type="text" id="role" list="role-suggestions" placeholder="e.g. Java developer or leave blank for open search" />
+            <datalist id="role-suggestions">
+              <option value="Java developer"></option>
+              <option value="Software engineer"></option>
+              <option value="Data analyst"></option>
+              <option value="Product manager"></option>
+              <option value="UX designer"></option>
+            </datalist>
           </label>
+
           <label>
             Location
-            <input type="text" id="location" placeholder="Berlin" required />
+            <select id="location">
+              <option value="">All Germany</option>
+              <option value="Berlin">Berlin</option>
+              <option value="Munich">Munich</option>
+              <option value="Hamburg">Hamburg</option>
+              <option value="Frankfurt">Frankfurt</option>
+              <option value="Cologne">Cologne</option>
+              <option value="Düsseldorf">Düsseldorf</option>
+              <option value="Stuttgart">Stuttgart</option>
+              <option value="Dortmund">Dortmund</option>
+              <option value="Essen">Essen</option>
+              <option value="Leipzig">Leipzig</option>
+              <option value="Bremen">Bremen</option>
+              <option value="Dresden">Dresden</option>
+              <option value="Hanover">Hanover</option>
+              <option value="Nuremberg">Nuremberg</option>
+              <option value="Duisburg">Duisburg</option>
+              <option value="Bochum">Bochum</option>
+              <option value="Bonn">Bonn</option>
+              <option value="Wuppertal">Wuppertal</option>
+              <option value="Bielefeld">Bielefeld</option>
+              <option value="Mannheim">Mannheim</option>
+              <option value="Karlsruhe">Karlsruhe</option>
+              <option value="Münster">Münster</option>
+              <option value="Augsburg">Augsburg</option>
+              <option value="Wiesbaden">Wiesbaden</option>
+              <option value="Gelsenkirchen">Gelsenkirchen</option>
+              <option value="Mönchengladbach">Mönchengladbach</option>
+              <option value="Braunschweig">Braunschweig</option>
+              <option value="Chemnitz">Chemnitz</option>
+              <option value="Kiel">Kiel</option>
+              <option value="Aachen">Aachen</option>
+              <option value="Halle">Halle</option>
+            </select>
           </label>
+
           <label>
             Keywords
             <input type="text" id="keywords" placeholder="Git, SQL" />
           </label>
-          <button type="submit">Search</button>
+
+          <div class="form-actions">
+            <button type="submit">Search</button>
+            <button type="button" id="search-all-germany">All Germany jobs</button>
+            <button type="button" id="search-all-cities">All cities</button>
+          </div>
+
+          <p class="hint">Leave Role blank for an open search. Leave Location blank to search all available German jobs.</p>
         </form>
       </section>
 

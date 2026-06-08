@@ -1,6 +1,7 @@
 const resultsEl = document.getElementById("results");
 const searchForm = document.getElementById("search-form");
 const profileText = document.getElementById("profile-text");
+const metricsSummary = document.getElementById("metrics-summary");
 
 function renderMessage(text) {
   resultsEl.innerHTML = `<div class="message">${text}</div>`;
@@ -58,8 +59,24 @@ async function searchJobs(event) {
 
     const data = await response.json();
     renderJobs(data.jobs);
+    await loadMetrics();
   } catch (error) {
     renderMessage(error.message);
+  }
+}
+
+async function loadMetrics() {
+  try {
+    const response = await fetch("/api/metrics");
+    if (!response.ok) return;
+    const data = await response.json();
+    metricsSummary.innerHTML = `
+      <span>Page views: ${data.pageViews}</span>
+      <span>Searches: ${data.searches}</span>
+      <span>Drafts created: ${data.drafts}</span>
+    `;
+  } catch (error) {
+    console.warn("Failed to load metrics", error);
   }
 }
 
@@ -136,6 +153,7 @@ async function createDraft(job) {
         <pre>${draft.applicationText}</pre>
       </div>
     `;
+    await loadMetrics();
   } catch (error) {
     renderMessage(error.message);
   }
@@ -143,4 +161,23 @@ async function createDraft(job) {
 
 searchForm.addEventListener("submit", searchJobs);
 resultsEl.addEventListener("click", handleJobAction);
+
+const searchAllGermanyButton = document.getElementById("search-all-germany");
+const searchAllCitiesButton = document.getElementById("search-all-cities");
+
+searchAllGermanyButton.addEventListener("click", () => {
+  document.getElementById("role").value = "";
+  document.getElementById("location").value = "Germany";
+  document.getElementById("keywords").value = "";
+  searchJobs({ preventDefault: () => {} });
+});
+
+searchAllCitiesButton.addEventListener("click", () => {
+  document.getElementById("role").value = "";
+  document.getElementById("location").value = "";
+  document.getElementById("keywords").value = "";
+  searchJobs({ preventDefault: () => {} });
+});
+
+loadMetrics();
 renderMessage("Ready. Enter a role and location to begin.");
