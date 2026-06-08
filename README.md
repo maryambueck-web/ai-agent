@@ -44,7 +44,7 @@ This repository contains a minimal Node.js backend for the first MVP of a job-fi
 ## Commands
 
 - `npm install`
-  - What: installs Node.js dependencies for backend and frontend.
+  - What: installs Node.js dependencies for the project.
   - Where: run from the project root.
   - Why: required before running, testing, or deploying the app.
 
@@ -56,32 +56,37 @@ This repository contains a minimal Node.js backend for the first MVP of a job-fi
 - `npm start`
   - What: starts the app in production mode with Node.js.
   - Where: project root.
-  - Why: use this in deployment or in production-like testing.
+  - Why: use this for production-like execution or remote deployment.
 
 - `npm test`
   - What: runs the Jest unit test suite.
   - Where: project root.
-  - Why: verify that backend logic works before sharing or deploying.
+  - Why: verify that backend logic and app behavior remain correct.
+
+- `git push origin main`
+  - What: pushes local commits to the GitHub `main` branch.
+  - Where: after committing changes.
+  - Why: publish code updates and share the latest project state.
 
 - `docker build -t job-finder-agent .`
   - What: builds a Docker image for the app.
   - Where: project root.
-  - Why: package the app as a container for remote deployment or local isolation.
+  - Why: package the app as a container for local testing or cloud deployment.
 
 - `docker run -p 4000:4000 job-finder-agent`
-  - What: runs the built Docker image locally.
+  - What: runs the built Docker container locally.
   - Where: after building the image.
-  - Why: test the production container and access the app at `http://localhost:4000`.
+  - Why: access the app at `http://localhost:4000` and verify container behavior.
 
 - `heroku create`
   - What: creates a new Heroku app.
   - Where: project root, with the Heroku CLI installed.
-  - Why: set up a remote deployment target on Heroku.
+  - Why: set up a remote host for deployment.
 
 - `git push heroku main`
   - What: deploys the repo to Heroku.
   - Where: after creating the Heroku app.
-  - Why: publish the app remotely so others can access it.
+  - Why: publish the app to a Heroku-hosted URL.
 
 5. API Endpoints:
 
